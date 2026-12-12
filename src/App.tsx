@@ -17,6 +17,7 @@ import SubscriptionDetailPage from './pages/subscriptions/SubscriptionDetailPage
 import AuditLogsPage from './pages/audit-logs/AuditLogsPage'
 import SystemLogsPage from './pages/system-logs/SystemLogsPage'
 import RequestLogsPage from './pages/request-logs/RequestLogsPage'
+import PaymentMethodCategoriesPage from './pages/payment-method-categories/PaymentMethodCategoriesPage'
 
 function withLayout(page: ReactElement) {
   return <AdminLayout>{page}</AdminLayout>
@@ -102,6 +103,12 @@ export default function App() {
             path="/subscriptions/:id"
             element={
               <ProtectedRoute>{withLayout(<SubscriptionDetailPage />)}</ProtectedRoute>
+            }
+          />
+          <Route
+            path="/payment-method-categories"
+            element={
+              <ProtectedRoute>{withLayout(<PaymentMethodCategoriesPage />)}</ProtectedRoute>
             }
           />
           <Route

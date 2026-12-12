@@ -272,3 +272,13 @@ export type ApiRequestLogStats = {
     } | null
   }[]
 }
+
+/** Catégorie de moyen de paiement, commune à toutes les organisations (gérée par les administrateurs). */
+export type ApiPaymentMethodCategory = {
+  id: number
+  name: string
+  is_available: boolean
+  deducts_customer_balance: boolean
+  is_cash: boolean
+  is_mobile_money: boolean
+}

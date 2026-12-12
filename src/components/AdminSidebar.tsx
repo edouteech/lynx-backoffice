@@ -7,6 +7,7 @@ import {
   Users,
   UserCog,
   ShieldCheck,
+  Wallet,
   Activity,
   Terminal,
   ServerCrash,
@@ -37,6 +38,7 @@ const nav: NavItem[] = [
   { path: 'organizations', label: 'Organisations', icon: Building2 },
   { path: 'owners', label: 'Propriétaires', icon: UserCog },
   { path: 'users', label: 'Utilisateurs', icon: Users },
+  { path: 'payment-method-categories', label: 'Catégories de paiement', icon: Wallet },
   {
     path: 'logs',
     label: 'Logs',
