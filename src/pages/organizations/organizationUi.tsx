@@ -9,10 +9,13 @@ export function OrgActiveSwitch({
   isActive,
   disabled,
   onToggle,
+  label,
 }: {
   isActive: boolean
   disabled: boolean
   onToggle: () => void
+  /** Nom de l'option pilotée, quand l'interrupteur ne concerne pas l'organisation elle-même. */
+  label?: string
 }) {
   return (
     <button
@@ -20,9 +23,9 @@ export function OrgActiveSwitch({
       role="switch"
       aria-checked={isActive ? 'true' : 'false'}
       aria-label={
-        isActive
+        label ?? (isActive
           ? 'Organisation active — cliquer pour désactiver'
-          : 'Organisation désactivée — cliquer pour activer'
+          : 'Organisation désactivée — cliquer pour activer')
       }
       disabled={disabled}
       onClick={onToggle}

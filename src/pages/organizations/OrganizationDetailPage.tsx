@@ -48,6 +48,7 @@ export default function OrganizationDetailPage() {
   const [actionError, setActionError] = useState<string | null>(null)
   const [toggling, setToggling] = useState(false)
   const [togglingWhatsApp, setTogglingWhatsApp] = useState(false)
+  const [togglingRecipeImport, setTogglingRecipeImport] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const [employees, setEmployees] = useState<ApiAdminUser[]>([])
   const [employeesLoading, setEmployeesLoading] = useState(false)
@@ -166,6 +167,26 @@ export default function OrganizationDetailPage() {
       )
     } finally {
       setTogglingWhatsApp(false)
+    }
+  }
+
+  async function handleToggleRecipeImport() {
+    if (!id || !org) return
+    const next = !(org.general_settings?.recipe_import ?? false)
+    setTogglingRecipeImport(true)
+    setActionError(null)
+    try {
+      const updated = await apiFetch<ApiGeneralSettings>(
+        `/Admin/organizations/${id}/settings`,
+        { method: 'PATCH', json: { recipe_import: next } },
+      )
+      setOrg((prev) => (prev ? { ...prev, general_settings: updated } : prev))
+    } catch (e) {
+      setActionError(
+        e instanceof Error ? e.message : 'Mise à jour de l’import de recettes impossible.',
+      )
+    } finally {
+      setTogglingRecipeImport(false)
     }
   }
 
@@ -292,6 +313,15 @@ export default function OrganizationDetailPage() {
               isActive={org.general_settings?.whatsapp_notifications ?? false}
               disabled={togglingWhatsApp}
               onToggle={() => void handleToggleWhatsApp()}
+            />
+          </div>
+          <div className="flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 shadow-sm">
+            <span className="text-sm text-gray-600">Import de recettes</span>
+            <OrgActiveSwitch
+              label="Import de recettes"
+              isActive={org.general_settings?.recipe_import ?? false}
+              disabled={togglingRecipeImport}
+              onToggle={() => void handleToggleRecipeImport()}
             />
           </div>
           <button

@@ -2,6 +2,7 @@
 
 export type ApiGeneralSettings = {
   whatsapp_notifications: boolean
+  recipe_import: boolean
 }
 
 export type ApiPlatformRole = {
